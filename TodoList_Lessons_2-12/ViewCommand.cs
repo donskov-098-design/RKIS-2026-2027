@@ -1,5 +1,3 @@
-using System.Globalization;
-
 namespace TodoList;
 internal sealed class ViewCommand : ICommand
 {
@@ -18,9 +16,7 @@ internal sealed class ViewCommand : ICommand
         int index = 0;
         foreach (var item in AppInfo.Todos)
         {
-            string text = item.Text.Replace('\r', ' ').Replace('\n', ' ');
-            int[] elements = StringInfo.ParseCombiningCharacters(text);
-            if (elements.Length > 30) text = text[..elements[30]] + "...";
+            string text = item.GetShortInfo();
             string row = ShowIndex ? $"{index,-7} | " : "";
             row += $"{text,-33}";
             if (ShowStatus) row += $" | {item.Status,-12}";
